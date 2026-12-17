@@ -116,7 +116,7 @@ function Session({ day }: { day: WorkoutDay }) {
   });
 
   return (
-    <div className="px-5 pt-6">
+    <div className="px-5 pt-6 pb-24">
       <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
         <Button asChild variant="secondary" size="icon" className="shrink-0 rounded-full">
           <Link to="/treino" aria-label="Voltar para o treino">
