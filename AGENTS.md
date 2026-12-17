@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- User data (profile, plan, logs, measurements) is read and written from the browser Supabase client under RLS, through query options in `src/lib/data.ts`. Why: every table is owner-scoped, so no server hop is needed.
+- The AI coach runs only in the `/api/chat` server route with the Lovable AI Gateway SDK; it changes the plan through tools in `src/lib/coach.server.ts` using the caller's own token. Why: keeps the key server-side and RLS in force.
+- The exercise library is a fixed list in `src/lib/exercises.ts`; plan rows store its `slug`. Why: alternatives and coach tools resolve exercises by slug.
+- The starting plan comes from the pure function `generatePlan` in `src/lib/workout-generator.ts`, covered by `src/test/workout-generator.test.ts`.
+- UI copy is Brazilian Portuguese; the app has one dark theme defined in `src/styles.css`.

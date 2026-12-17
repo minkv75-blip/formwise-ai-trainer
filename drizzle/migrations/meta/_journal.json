@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797485407990,
+      "tag": "0000_create_fitpersonal_schema",
+      "breakpoints": true
+    }
+  ]
+}
