@@ -19,7 +19,8 @@
     },
     "web": {
       "bundler": "metro",
-      "output": "single"
+      "output": "single",
+      "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "./plugins/lovable-android-min-sdk",
@@ -32,7 +33,11 @@
       "expo-secure-store"
     ],
     "android": {
-      "package": "app.formwiseaitrainer.db7ghj"
+      "package": "app.formwiseaitrainer.db7ghj",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#000000"
+      }
     }
   }
 }
