@@ -1132,7 +1132,7 @@
     "src/lib/plan.server.ts": "sha256:bc933ca4187846dd9933770cdf3ae07819c13501e646045eb1d2753c28d05ac7",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/lib/workout-generator.ts": "sha256:7982dc7b7030af2fad998c2ecc587ae279bd40582a0068dc5141bfe1e24c8086",
-    "src/routes/api/public/coach.ts": "sha256:7dc56d18083ad8869c9313be8bde07d69dd7eca21c9d77725a90fade0d0110c8",
+    "src/routes/api/public/coach.ts": "sha256:8ba494cfc5f0184965c578e78c586a8040434805abddf25fa9148dfd31c4cd06",
     "src/routes/api/public/exercises.ts": "sha256:1407ea58147b9bb53c85b6944272e39b1d8d9c32991fba104e02deffd107f15c",
     "src/routes/api/public/me.ts": "sha256:acf65bb03d129dbb91804d5bdb33100c9961a9c9ecd21d44d3d7123f040db1ef",
     "src/routes/api/public/measurements.ts": "sha256:98e36544a301cb8fae757384796fefa5a9aa4fad22ad1b49defaab04e052231e",
