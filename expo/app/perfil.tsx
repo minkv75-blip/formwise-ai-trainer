@@ -15,6 +15,7 @@ import { kgNumber } from "@/lib/format";
 import { readable } from "@/lib/layout";
 import { EXPERIENCES, FOCUS_OPTIONS, GOALS, readBody, type Experience, type Focus, type Goal } from "@/lib/profile-form";
 import { keys, useProfile } from "@/lib/queries";
+import { signOut, useSession } from "@/lib/supabase-auth";
 import { hairline, useThemeColors } from "@/lib/theme";
 
 // A value a newer backend may send that this version does not know falls back to the default.
@@ -34,6 +35,7 @@ export default function ProfileScreen() {
   const queryClient = useQueryClient();
   const toast = useToast();
   const profile = useProfile().data?.profile;
+  const email = useSession().session?.user.email;
   const [body, setBody] = useState({
     fullName: profile?.fullName ?? "",
     age: profile?.age ? String(profile.age) : "",
@@ -71,11 +73,8 @@ export default function ProfileScreen() {
 
   const remove = useMutation({
     mutationFn: deleteAccount,
-    onSuccess: () => {
-      // Everything cached belonged to the deleted account; asking for the profile again sends the app to the entry screen.
-      queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== keys.profile[0] });
-      void queryClient.resetQueries({ queryKey: keys.profile });
-    },
+    // The account is gone: ending its session sends the app to the entry screen, which clears what was cached.
+    onSuccess: () => void signOut(),
     onError: () => setMessage("Não foi possível excluir a conta. Tente de novo."),
   });
 
@@ -141,7 +140,13 @@ export default function ProfileScreen() {
         ))}
         <Text className="mt-stack text-[15px] text-muted-foreground">Por enquanto, todos os recursos estão liberados para você.</Text>
 
-        <View className="mt-pause">
+        <Text className="mb-inline mt-pause text-[15px] text-muted-foreground">Conta</Text>
+        {email ? <Text className="mb-stack text-[17px] leading-[22px] text-foreground">{email}</Text> : null}
+        <Button variant="tinted" disabled={busy} onPress={() => void signOut()}>
+          Sair
+        </Button>
+
+        <View className="mt-stack">
           {confirm === "delete" ? (
             <View className="gap-stack rounded-control bg-card p-inset">
               <Text className="text-[17px] leading-[22px] text-foreground">Sua conta, ficha, histórico, medidas e conversa com o personal serão apagados para sempre, aqui e no site.</Text>
