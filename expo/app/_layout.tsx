@@ -1,14 +1,17 @@
 // Gesture handler must load before navigation modules (Expo Router requirement).
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
-import Constants from "expo-constants";
+import { BarlowCondensed_600SemiBold, BarlowCondensed_700Bold, useFonts } from "@expo-google-fonts/barlow-condensed";
+import { focusManager, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
-import { useLayoutEffect } from "react";
-import { Platform } from "react-native";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { AppState, Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { AccountGate } from "../components/fit/AccountGate";
+import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
@@ -25,7 +28,8 @@ declare const document: {
   documentElement: { classList: { toggle(token: string, force?: boolean): void } };
 };
 
-const userInterfaceStyle = Constants.expoConfig?.userInterfaceStyle ?? "light";
+// FITPERSONAL is dark in both appearances; app.json pins it on the phones and this pins it on the web.
+const userInterfaceStyle = "dark" as "light" | "dark" | "automatic";
 
 // A screen opened directly by a reload gets the home screen under it, so back works.
 // Resolved from existing routes: an anchor naming a missing route throws on launch.
@@ -57,6 +61,14 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const [fontsLoaded] = useFonts({ BarlowCondensed_600SemiBold, BarlowCondensed_700Bold });
+  const [queryClient] = useState(() => new QueryClient({ defaultOptions: { queries: { staleTime: 15_000 } } }));
+
+  useEffect(() => {
+    // Coming back to the app refetches what is on screen.
+    const subscription = AppState.addEventListener("change", (state) => focusManager.setFocused(state === "active"));
+    return () => subscription.remove();
+  }, []);
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -71,7 +83,7 @@ export default function RootLayout() {
   }, [scheme]);
 
   // A few milliseconds on Android and web, while storage answers which screens have had their entrance.
-  if (!entranceReady) return null;
+  if (!entranceReady || !fontsLoaded) return null;
 
   return (
     // Native gesture components need this root, and Expo Router does not provide it.
@@ -85,15 +97,21 @@ export default function RootLayout() {
                 <ReduceMotionSync />
                 <OSBridge />
                 <StatusBar style="auto" />
-                <ExpandHost>
-                  <Stack
-                    screenOptions={{
-                      headerShown: false,
-                      ...platformStackOptions,
-                    }}
-                  />
-                </ExpandHost>
-                <ToastHost />
+                <QueryClientProvider client={queryClient}>
+                  <ExpandHost>
+                    <LovableApiGate>
+                      <AccountGate>
+                        <Stack
+                          screenOptions={{
+                            headerShown: false,
+                            ...platformStackOptions,
+                          }}
+                        />
+                      </AccountGate>
+                    </LovableApiGate>
+                  </ExpandHost>
+                  <ToastHost />
+                </QueryClientProvider>
               </ThemeProvider>
             </LovableSimulatorGuard>
           </LovablePreviewSafeArea>

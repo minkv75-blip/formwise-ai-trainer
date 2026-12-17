@@ -1,0 +1,1145 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "addMeasurement",
+      "method": "POST",
+      "path": "/api/public/measurements",
+      "file": "src/routes/api/public/measurements.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "weightKg": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 400
+          },
+          "waistCm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 400
+          },
+          "chestCm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 400
+          },
+          "armCm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 400
+          },
+          "thighCm": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 400
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "measuredAt": {
+            "type": "string"
+          },
+          "weightKg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "waistCm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "chestCm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "armCm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "thighCm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "measuredAt",
+          "weightKg",
+          "waistCm",
+          "chestCm",
+          "armCm",
+          "thighCm"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteAccount",
+      "method": "DELETE",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "finishSession",
+      "method": "POST",
+      "path": "/api/public/sessions",
+      "file": "src/routes/api/public/sessions.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "dayId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "sets": {
+            "minItems": 1,
+            "maxItems": 200,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exerciseId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "setNumber": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "reps": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 999
+                },
+                "loadKg": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              },
+              "required": [
+                "exerciseId",
+                "setNumber",
+                "reps",
+                "loadKg"
+              ]
+            }
+          }
+        },
+        "required": [
+          "dayId",
+          "sets"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "dayId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dayName": {
+            "type": "string"
+          },
+          "performedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          }
+        },
+        "required": [
+          "id",
+          "dayId",
+          "dayName",
+          "performedAt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getPlan",
+      "method": "GET",
+      "path": "/api/public/plan",
+      "file": "src/routes/api/public/plan.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "focus": {
+                  "type": "string"
+                },
+                "exercises": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "slug": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "sets": {
+                        "type": "number"
+                      },
+                      "reps": {
+                        "type": "string"
+                      },
+                      "restSeconds": {
+                        "type": "number"
+                      },
+                      "loadKg": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "slug",
+                      "name",
+                      "sets",
+                      "reps",
+                      "restSeconds",
+                      "loadKg"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "focus",
+                "exercises"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "days"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getProfile",
+      "method": "GET",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "profile": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "fullName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "age": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "heightCm": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "weightKg": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "experience": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "iniciante",
+                          "intermediario",
+                          "avancado"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "goal": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "hipertrofia",
+                          "emagrecimento",
+                          "condicionamento"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "daysPerWeek": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "focus": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "peito",
+                          "costas",
+                          "pernas",
+                          "ombros",
+                          "biceps",
+                          "triceps",
+                          "abdomen",
+                          "cardio"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "onboarded": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "fullName",
+                  "age",
+                  "heightCm",
+                  "weightKg",
+                  "experience",
+                  "goal",
+                  "daysPerWeek",
+                  "focus",
+                  "onboarded"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "profile"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listCoachMessages",
+      "method": "GET",
+      "path": "/api/public/coach",
+      "file": "src/routes/api/public/coach.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "assistant"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "actions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "ok": {
+                        "type": "boolean"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "ok",
+                      "message"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "role",
+                "text",
+                "actions",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "messages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listExercises",
+      "method": "GET",
+      "path": "/api/public/exercises",
+      "file": "src/routes/api/public/exercises.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "exercises": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "group": {
+                  "type": "string",
+                  "enum": [
+                    "peito",
+                    "costas",
+                    "pernas",
+                    "ombros",
+                    "biceps",
+                    "triceps",
+                    "abdomen",
+                    "cardio"
+                  ]
+                },
+                "groupLabel": {
+                  "type": "string"
+                },
+                "muscles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "equipment": {
+                  "type": "string"
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "alternatives": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "videoUrl": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "slug",
+                "name",
+                "group",
+                "groupLabel",
+                "muscles",
+                "equipment",
+                "steps",
+                "alternatives",
+                "videoUrl"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "exercises"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listMeasurements",
+      "method": "GET",
+      "path": "/api/public/measurements",
+      "file": "src/routes/api/public/measurements.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "measurements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "measuredAt": {
+                  "type": "string"
+                },
+                "weightKg": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "waistCm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "chestCm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "armCm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "thighCm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "measuredAt",
+                "weightKg",
+                "waistCm",
+                "chestCm",
+                "armCm",
+                "thighCm"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "measurements"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listSessions",
+      "method": "GET",
+      "path": "/api/public/sessions",
+      "file": "src/routes/api/public/sessions.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "sessions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "dayId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "dayName": {
+                  "type": "string"
+                },
+                "performedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "dayId",
+                "dayName",
+                "performedAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "sessions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listSetLogs",
+      "method": "GET",
+      "path": "/api/public/set-logs",
+      "file": "src/routes/api/public/set-logs.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "logs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "exerciseSlug": {
+                  "type": "string"
+                },
+                "exerciseName": {
+                  "type": "string"
+                },
+                "setNumber": {
+                  "type": "number"
+                },
+                "reps": {
+                  "type": "number"
+                },
+                "loadKg": {
+                  "type": "number"
+                },
+                "performedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                }
+              },
+              "required": [
+                "id",
+                "exerciseSlug",
+                "exerciseName",
+                "setNumber",
+                "reps",
+                "loadKg",
+                "performedAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "logs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveProfile",
+      "method": "PUT",
+      "path": "/api/public/me",
+      "file": "src/routes/api/public/me.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 12,
+            "maximum": 90
+          },
+          "heightCm": {
+            "type": "number",
+            "minimum": 120,
+            "maximum": 230
+          },
+          "weightKg": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 250
+          },
+          "experience": {
+            "type": "string",
+            "enum": [
+              "iniciante",
+              "intermediario",
+              "avancado"
+            ]
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "hipertrofia",
+              "emagrecimento",
+              "condicionamento"
+            ]
+          },
+          "daysPerWeek": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 6
+          },
+          "focus": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "peito",
+                  "costas",
+                  "pernas",
+                  "ombros",
+                  "biceps",
+                  "triceps",
+                  "abdomen",
+                  "cardio"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rebuildPlan": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fullName",
+          "age",
+          "heightCm",
+          "weightKg",
+          "experience",
+          "goal",
+          "daysPerWeek",
+          "focus",
+          "rebuildPlan"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "age": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "heightCm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "weightKg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "experience": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "iniciante",
+                  "intermediario",
+                  "avancado"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "hipertrofia",
+                  "emagrecimento",
+                  "condicionamento"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "daysPerWeek": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "focus": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "peito",
+                  "costas",
+                  "pernas",
+                  "ombros",
+                  "biceps",
+                  "triceps",
+                  "abdomen",
+                  "cardio"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "onboarded": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fullName",
+          "age",
+          "heightCm",
+          "weightKg",
+          "experience",
+          "goal",
+          "daysPerWeek",
+          "focus",
+          "onboarded"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sendCoachMessage",
+      "method": "POST",
+      "path": "/api/public/coach",
+      "file": "src/routes/api/public/coach.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "assistant"
+                ]
+              },
+              "text": {
+                "type": "string"
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "ok",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            },
+            "required": [
+              "id",
+              "role",
+              "text",
+              "actions",
+              "createdAt"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "reply"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "swapPlanExercise",
+      "method": "PATCH",
+      "path": "/api/public/plan-exercises/$id",
+      "file": "src/routes/api/public/plan-exercises.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "slug": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "id",
+          "slug"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sets": {
+            "type": "number"
+          },
+          "reps": {
+            "type": "string"
+          },
+          "restSeconds": {
+            "type": "number"
+          },
+          "loadKg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "sets",
+          "reps",
+          "restSeconds",
+          "loadKg"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/fit.ts": "sha256:9fdc408e5d824a98b8a76bf9e789c1125b1ab203bbb95054bc4233c54536f937",
+    "src/lib/coach-reply.server.ts": "sha256:b345ba0265a1fe3a265ba03a887d7939a83d3d25d2e0276654fe0a0091cc30e4",
+    "src/lib/coach.server.ts": "sha256:251fe73af95e5c0c89cf2f7b1a7b7ee578f7786d58de3080a311eb91eb490668",
+    "src/lib/exercises.ts": "sha256:9f41435ed3695c3887e44ab690d401d0765b40c6f586df428a3b78f15d941cbb",
+    "src/lib/plan.server.ts": "sha256:bc933ca4187846dd9933770cdf3ae07819c13501e646045eb1d2753c28d05ac7",
+    "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/lib/workout-generator.ts": "sha256:7982dc7b7030af2fad998c2ecc587ae279bd40582a0068dc5141bfe1e24c8086",
+    "src/routes/api/public/coach.ts": "sha256:7dc56d18083ad8869c9313be8bde07d69dd7eca21c9d77725a90fade0d0110c8",
+    "src/routes/api/public/exercises.ts": "sha256:1407ea58147b9bb53c85b6944272e39b1d8d9c32991fba104e02deffd107f15c",
+    "src/routes/api/public/me.ts": "sha256:acf65bb03d129dbb91804d5bdb33100c9961a9c9ecd21d44d3d7123f040db1ef",
+    "src/routes/api/public/measurements.ts": "sha256:98e36544a301cb8fae757384796fefa5a9aa4fad22ad1b49defaab04e052231e",
+    "src/routes/api/public/plan-exercises.$id.ts": "sha256:414c7ce739b06e629f014e588a0553c5070d0c6d2eceb2131c1fb9756f38e530",
+    "src/routes/api/public/plan.ts": "sha256:1bba0d61573ecfc3def7515cbcbd3d843154e83a610c7fcc1ac43085347138cc",
+    "src/routes/api/public/sessions.ts": "sha256:0e19811ffa5fef22d9081b86ac36cdce559183341e8b6eed1be8e67ea92a2af8",
+    "src/routes/api/public/set-logs.ts": "sha256:7fef26b9bc8f320ff1eac1598dd046b499250c278dd520e0af326d92a47b05de",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+  }
+}

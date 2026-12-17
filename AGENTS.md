@@ -32,7 +32,9 @@ use the editor.
 ## Project rules
 
 - User data (profile, plan, logs, measurements) is read and written from the browser Supabase client under RLS, through query options in `src/lib/data.ts`. Why: every table is owner-scoped, so no server hop is needed.
-- The AI coach runs only in the `/api/chat` server route with the Lovable AI Gateway SDK; it changes the plan through tools in `src/lib/coach.server.ts` using the caller's own token. Why: keeps the key server-side and RLS in force.
+- The AI coach runs only on the server with the Lovable AI Gateway SDK: `/api/chat` streams to the web chat and the `sendCoachMessage` operation answers the phone (`src/lib/coach-reply.server.ts`); both share the context, instructions and plan tools in `src/lib/coach.server.ts` and act with the caller's own token. Why: keeps the key server-side and RLS in force, and one coach for both apps.
 - The exercise library is a fixed list in `src/lib/exercises.ts`; plan rows store its `slug`. Why: alternatives and coach tools resolve exercises by slug.
 - The starting plan comes from the pure function `generatePlan` in `src/lib/workout-generator.ts`, covered by `src/test/workout-generator.test.ts`.
 - UI copy is Brazilian Portuguese; the app has one dark theme defined in `src/styles.css`.
+- The phone app lives in `expo/` (Expo Router, NativeWind) and shares accounts and data with the web app. It reads and writes only through the zod operations under `src/routes/api/public/` (schemas in `src/lib/api-schemas/`), called via the generated `expo/lib/api.gen.ts`. Why: installed builds keep calling the contract they shipped with.
+- The phone app is dark in both appearances and gates every screen behind `AccountGate` (signed in and onboarded). Why: one brand theme, and no screen works without the account's data.

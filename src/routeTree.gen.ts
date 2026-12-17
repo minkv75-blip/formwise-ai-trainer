@@ -21,6 +21,15 @@ import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedTreinoRouteImport } from './routes/_authenticated/treino'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AuthenticatedSessaoDayIdRouteImport } from './routes/_authenticated/sessao.$dayId'
+import { Route as ApiPublicCoachRouteImport } from './routes/api/public/coach'
+import { Route as ApiPublicExercisesRouteImport } from './routes/api/public/exercises'
+import { Route as ApiPublicMeRouteImport } from './routes/api/public/me'
+import { Route as ApiPublicMeasurementsRouteImport } from './routes/api/public/measurements'
+import { Route as ApiPublicPlanRouteImport } from './routes/api/public/plan'
+import { Route as ApiPublicSessionsRouteImport } from './routes/api/public/sessions'
+import { Route as ApiPublicSetLogsRouteImport } from './routes/api/public/set-logs'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicPlanExercisesIdRouteImport } from './routes/api/public/plan-exercises.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -82,6 +91,52 @@ const AuthenticatedSessaoDayIdRoute =
     path: '/sessao/$dayId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicCoachRoute = ApiPublicCoachRouteImport.update({
+  id: '/api/public/coach',
+  path: '/api/public/coach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicExercisesRoute = ApiPublicExercisesRouteImport.update({
+  id: '/api/public/exercises',
+  path: '/api/public/exercises',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeRoute = ApiPublicMeRouteImport.update({
+  id: '/api/public/me',
+  path: '/api/public/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMeasurementsRoute = ApiPublicMeasurementsRouteImport.update({
+  id: '/api/public/measurements',
+  path: '/api/public/measurements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPlanRoute = ApiPublicPlanRouteImport.update({
+  id: '/api/public/plan',
+  path: '/api/public/plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSessionsRoute = ApiPublicSessionsRouteImport.update({
+  id: '/api/public/sessions',
+  path: '/api/public/sessions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSetLogsRoute = ApiPublicSetLogsRouteImport.update({
+  id: '/api/public/set-logs',
+  path: '/api/public/set-logs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPlanExercisesIdRoute =
+  ApiPublicPlanExercisesIdRouteImport.update({
+    id: '/api/public/plan-exercises/$id',
+    path: '/api/public/plan-exercises/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -95,6 +150,15 @@ export interface FileRoutesByFullPath {
   '/treino': typeof AuthenticatedTreinoRoute
   '/api/chat': typeof ApiChatRoute
   '/sessao/$dayId': typeof AuthenticatedSessaoDayIdRoute
+  '/api/public/coach': typeof ApiPublicCoachRoute
+  '/api/public/exercises': typeof ApiPublicExercisesRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/measurements': typeof ApiPublicMeasurementsRoute
+  '/api/public/plan': typeof ApiPublicPlanRoute
+  '/api/public/sessions': typeof ApiPublicSessionsRoute
+  '/api/public/set-logs': typeof ApiPublicSetLogsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/plan-exercises/$id': typeof ApiPublicPlanExercisesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -108,6 +172,15 @@ export interface FileRoutesByTo {
   '/treino': typeof AuthenticatedTreinoRoute
   '/api/chat': typeof ApiChatRoute
   '/sessao/$dayId': typeof AuthenticatedSessaoDayIdRoute
+  '/api/public/coach': typeof ApiPublicCoachRoute
+  '/api/public/exercises': typeof ApiPublicExercisesRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/measurements': typeof ApiPublicMeasurementsRoute
+  '/api/public/plan': typeof ApiPublicPlanRoute
+  '/api/public/sessions': typeof ApiPublicSessionsRoute
+  '/api/public/set-logs': typeof ApiPublicSetLogsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/plan-exercises/$id': typeof ApiPublicPlanExercisesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -123,6 +196,15 @@ export interface FileRoutesById {
   '/_authenticated/treino': typeof AuthenticatedTreinoRoute
   '/api/chat': typeof ApiChatRoute
   '/_authenticated/sessao/$dayId': typeof AuthenticatedSessaoDayIdRoute
+  '/api/public/coach': typeof ApiPublicCoachRoute
+  '/api/public/exercises': typeof ApiPublicExercisesRoute
+  '/api/public/me': typeof ApiPublicMeRoute
+  '/api/public/measurements': typeof ApiPublicMeasurementsRoute
+  '/api/public/plan': typeof ApiPublicPlanRoute
+  '/api/public/sessions': typeof ApiPublicSessionsRoute
+  '/api/public/set-logs': typeof ApiPublicSetLogsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/plan-exercises/$id': typeof ApiPublicPlanExercisesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -138,6 +220,15 @@ export interface FileRouteTypes {
     | '/treino'
     | '/api/chat'
     | '/sessao/$dayId'
+    | '/api/public/coach'
+    | '/api/public/exercises'
+    | '/api/public/me'
+    | '/api/public/measurements'
+    | '/api/public/plan'
+    | '/api/public/sessions'
+    | '/api/public/set-logs'
+    | '/api/public/version'
+    | '/api/public/plan-exercises/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -151,6 +242,15 @@ export interface FileRouteTypes {
     | '/treino'
     | '/api/chat'
     | '/sessao/$dayId'
+    | '/api/public/coach'
+    | '/api/public/exercises'
+    | '/api/public/me'
+    | '/api/public/measurements'
+    | '/api/public/plan'
+    | '/api/public/sessions'
+    | '/api/public/set-logs'
+    | '/api/public/version'
+    | '/api/public/plan-exercises/$id'
   id:
     | '__root__'
     | '/'
@@ -165,6 +265,15 @@ export interface FileRouteTypes {
     | '/_authenticated/treino'
     | '/api/chat'
     | '/_authenticated/sessao/$dayId'
+    | '/api/public/coach'
+    | '/api/public/exercises'
+    | '/api/public/me'
+    | '/api/public/measurements'
+    | '/api/public/plan'
+    | '/api/public/sessions'
+    | '/api/public/set-logs'
+    | '/api/public/version'
+    | '/api/public/plan-exercises/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -172,6 +281,15 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiPublicCoachRoute: typeof ApiPublicCoachRoute
+  ApiPublicExercisesRoute: typeof ApiPublicExercisesRoute
+  ApiPublicMeRoute: typeof ApiPublicMeRoute
+  ApiPublicMeasurementsRoute: typeof ApiPublicMeasurementsRoute
+  ApiPublicPlanRoute: typeof ApiPublicPlanRoute
+  ApiPublicSessionsRoute: typeof ApiPublicSessionsRoute
+  ApiPublicSetLogsRoute: typeof ApiPublicSetLogsRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicPlanExercisesIdRoute: typeof ApiPublicPlanExercisesIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -260,6 +378,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSessaoDayIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/coach': {
+      id: '/api/public/coach'
+      path: '/api/public/coach'
+      fullPath: '/api/public/coach'
+      preLoaderRoute: typeof ApiPublicCoachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/exercises': {
+      id: '/api/public/exercises'
+      path: '/api/public/exercises'
+      fullPath: '/api/public/exercises'
+      preLoaderRoute: typeof ApiPublicExercisesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/me': {
+      id: '/api/public/me'
+      path: '/api/public/me'
+      fullPath: '/api/public/me'
+      preLoaderRoute: typeof ApiPublicMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/measurements': {
+      id: '/api/public/measurements'
+      path: '/api/public/measurements'
+      fullPath: '/api/public/measurements'
+      preLoaderRoute: typeof ApiPublicMeasurementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/plan': {
+      id: '/api/public/plan'
+      path: '/api/public/plan'
+      fullPath: '/api/public/plan'
+      preLoaderRoute: typeof ApiPublicPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/sessions': {
+      id: '/api/public/sessions'
+      path: '/api/public/sessions'
+      fullPath: '/api/public/sessions'
+      preLoaderRoute: typeof ApiPublicSessionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/set-logs': {
+      id: '/api/public/set-logs'
+      path: '/api/public/set-logs'
+      fullPath: '/api/public/set-logs'
+      preLoaderRoute: typeof ApiPublicSetLogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/plan-exercises/$id': {
+      id: '/api/public/plan-exercises/$id'
+      path: '/api/public/plan-exercises/$id'
+      fullPath: '/api/public/plan-exercises/$id'
+      preLoaderRoute: typeof ApiPublicPlanExercisesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -293,6 +474,15 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiPublicCoachRoute: ApiPublicCoachRoute,
+  ApiPublicExercisesRoute: ApiPublicExercisesRoute,
+  ApiPublicMeRoute: ApiPublicMeRoute,
+  ApiPublicMeasurementsRoute: ApiPublicMeasurementsRoute,
+  ApiPublicPlanRoute: ApiPublicPlanRoute,
+  ApiPublicSessionsRoute: ApiPublicSessionsRoute,
+  ApiPublicSetLogsRoute: ApiPublicSetLogsRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicPlanExercisesIdRoute: ApiPublicPlanExercisesIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
